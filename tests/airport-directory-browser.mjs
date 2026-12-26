@@ -1,0 +1,33 @@
+import express from 'express';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {createApp} from '../server/app.js';
+import {serpSearch} from '../server/serp.js';
+let calls=0,queries=[];
+const mock=async url=>{const q=new URL(url).searchParams;calls++;queries.push(Object.fromEntries(q));const data=q.get('engine')==='google_hotels'?{properties:[{type:'hotel',name:'Demo hotel',rate_per_night:{extracted_lowest:100}}]}:{best_flights:[{price:100,total_duration:240,flights:[{departure_airport:{id:q.get('departure_id'),time:q.get('outbound_date')+' 06:00'},arrival_airport:{id:q.get('arrival_id'),time:q.get('outbound_date')+' 10:00'},airline:'Mock flight',flight_number:'XX111',travel_class:'Economy'}]}]};return {ok:true,json:async()=>data}};
+const app=createApp({dev:true,liveReady:()=>true,provider:t=>serpSearch(t,{fetcher:mock,key:'test'})});
+app.use(express.static(resolve('dist')));
+const srv=app.listen(0,'127.0.0.1');await new Promise(r=>srv.once('listening',r));
+const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try{
+ const p=await b.newPage({viewport:{width:1440,height:1000}});let files=0,errors=[];
+ p.on('request',r=>{if(r.url().endsWith('/airport-directory.json'))files++});p.on('pageerror',e=>errors.push(e.message));
+ await p.goto('http://127.0.0.1:'+srv.address().port);
+ await p.getByRole('button',{name:'Try Chicago example'}).click();
+ const from=p.getByLabel('From (airport code)',{exact:true}),to=p.getByLabel('To (airport code)',{exact:true});
+ await from.fill('Delhi');await p.getByRole('option',{name:'Delhi DEL',exact:true}).click();
+ await to.fill('Vietnam');await p.getByRole('option',{name:'Hanoi HAN',exact:true}).waitFor();await p.getByRole('option',{name:'Ho Chi Minh City SGN',exact:true}).waitFor();await p.getByRole('option',{name:'Da Nang DAD',exact:true}).waitFor();
+ await p.screenshot({path:'/tmp/tq-vietnam-autocomplete.png'});
+ await p.getByRole('option',{name:'Hanoi HAN',exact:true}).click();
+ assert.equal(await to.inputValue(),'HAN');assert.equal(await p.getByLabel('Destination city').inputValue(),'Hanoi');
+ assert.equal(files,1);assert.equal(calls,0);
+ await to.fill('Saigon');await p.getByRole('option',{name:'Ho Chi Minh City SGN',exact:true}).waitFor();await to.press('ArrowDown');await to.press('Enter');
+ assert.equal(await to.inputValue(),'SGN');assert.equal(await p.getByLabel('Destination city').inputValue(),'Ho Chi Minh City');
+ await p.getByLabel('Travel data').selectOption('live');await p.getByRole('button',{name:'Search trips & generate itinerary'}).click();await p.locator('#results').waitFor();assert.equal(calls,3);
+ assert.equal(queries[0].departure_id,'DEL');assert.equal(queries[0].arrival_id,'SGN');assert.equal(queries[1].departure_id,'SGN');assert.ok(queries[2].q.includes('Ho Chi Minh City'));
+ await to.fill('DAD');await p.getByRole('option',{name:'Da Nang DAD',exact:true}).click();assert.equal(await p.getByLabel('Destination city').inputValue(),'Da Nang');
+ await to.fill('Narnia Airport');await p.getByText('No matches.',{exact:false}).waitFor();await to.press('Escape');
+ await p.setViewportSize({width:390,height:844});await to.fill('Vietnam');await p.getByRole('option',{name:'Hanoi HAN',exact:true}).waitFor();assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(files,1);assert.equal(calls,3);assert.deepEqual(errors,[]);
+ console.log('PASS: Delhi and Vietnam country autocomplete, click/keyboard, destination autofill, one local directory fetch, live queries using proper IATA codes, mobile');
+}finally{await b.close();await new Promise(r=>srv.close(r))}

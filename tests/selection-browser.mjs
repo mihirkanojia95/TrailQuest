@@ -1,0 +1,41 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try{
+ const p=await b.newPage({viewport:{width:1440,height:1000}});
+ await p.goto(process.env.BASE_URL||'http://127.0.0.1:3125');
+ await p.getByText('Your journey starts here').waitFor();
+ assert.equal(await p.locator('#saved').count(),0);
+ await p.getByRole('link',{name:'My trips',exact:true}).first().click();
+ await p.getByText('No saved trips yet.').waitFor();
+ assert.equal(await p.locator('#planner').count(),0);
+ await p.getByRole('link',{name:'Plan your first trip'}).click();
+ await p.getByRole('button',{name:'Try Chicago example'}).click();
+ await p.getByRole('button',{name:'Search trips & generate itinerary'}).click();
+ await p.locator('#results').waitFor();
+ const flights=p.locator('.flight-card'),hotels=p.locator('.hotel-card');
+ const snapshot=loc=>loc.evaluateAll(cards=>cards.map(c=>({id:c.dataset.optionId,heading:c.querySelector('h3').textContent,price:c.querySelector('.card-bottom strong,.hotel-price strong').textContent,legs:[...c.querySelectorAll('.leg')].map(e=>e.textContent)})));
+ const originalFlights=await snapshot(flights),originalHotels=await snapshot(hotels);
+ assert.deepEqual(originalFlights.map(c=>c.heading),['Illustrative Air 1','Illustrative Air 2','Illustrative Air 3']);
+ assert.equal(await flights.nth(0).evaluate(e=>e.classList.contains('selected')),true);
+ const previousBudget=await p.locator('.budget .grand').textContent();
+ async function choose(card,button){const response=p.waitForResponse(r=>r.url().endsWith('/api/trips/customize'));await card.getByRole('button',{name:button,exact:true}).click();assert.equal((await response).ok(),true);await card.locator('button[aria-pressed="true"]').waitFor();assert.equal(await card.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(86, 173, 145)');}
+ await choose(flights.nth(1),'Select flight');
+ assert.deepEqual(await snapshot(flights),originalFlights);assert.deepEqual(await snapshot(hotels),originalHotels);
+ assert.equal(await flights.nth(0).evaluate(e=>e.classList.contains('selected')),false);
+ assert.equal(await flights.nth(1).evaluate(e=>e.classList.contains('selected')),true);
+ assert.ok(await p.locator('#flights .recommendation').getByText('Selected flight: Illustrative Air 2').isVisible());
+ assert.notEqual(await p.locator('.budget .grand').textContent(),previousBudget);
+ await p.evaluate(()=>document.querySelector('#flights').scrollIntoView({behavior:'instant',block:'start'}));await p.screenshot({path:'/tmp/tq-fixed-flight.png'});
+ await choose(hotels.nth(1),'Select stay');
+ assert.deepEqual(await snapshot(flights),originalFlights);assert.deepEqual(await snapshot(hotels),originalHotels);
+ assert.equal(await hotels.nth(0).evaluate(e=>e.classList.contains('selected')),false);
+ assert.equal(await hotels.nth(1).evaluate(e=>e.classList.contains('selected')),true);
+ await p.evaluate(()=>document.querySelector('.hotel-grid').scrollIntoView({behavior:'instant',block:'start'}));await p.waitForTimeout(400);await p.screenshot({path:'/tmp/tq-fixed-hotel.png'});
+ await choose(flights.nth(2),'Select flight');assert.deepEqual(await snapshot(flights),originalFlights);assert.equal(await flights.nth(2).evaluate(e=>e.classList.contains('selected')),true);
+ await p.getByLabel('Sort flights').selectOption('price');const sorted=await snapshot(flights);assert.equal(sorted[0].id,'f3');await choose(flights.nth(2),'Select flight');assert.deepEqual(await snapshot(flights),sorted);
+ await p.getByRole('button',{name:'Save trip',exact:true}).click();await p.locator('.saved-card').waitFor();assert.ok(p.url().endsWith('#saved'));assert.equal(await p.locator('#planner').count(),0);
+ await p.screenshot({path:'/tmp/tq-my-trips.png'});
+ await p.reload();await p.locator('.saved-card').waitFor();await p.getByRole('button',{name:'Open trip'}).click();assert.equal(await p.getByLabel('From (airport code)').inputValue(),'SFO');assert.equal(await p.locator('#saved').count(),0);
+ console.log('PASS: fixed card order and outline, sample labels, sorting, budget, separate saved trips, reopen.');
+}finally{await b.close()}

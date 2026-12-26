@@ -1,0 +1,20 @@
+import {chromium} from 'playwright';import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+const base=process.env.BASE_URL||'http://127.0.0.1:3000';
+try{
+ const p=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base);await p.getByText('Your journey starts here').waitFor();assert.equal(await p.locator('.flight-card,.hotel-card,.day-card').count(),0);
+ await p.screenshot({path:'/tmp/trailquest-reference-home.png'});
+ await p.getByRole('button',{name:'Try Chicago example'}).click();
+ assert.equal(await p.getByLabel('From (airport code)').inputValue(),'SFO');assert.equal(await p.getByLabel('To (airport code)').inputValue(),'ORD');await p.getByRole('button',{name:'Search trips & generate itinerary'}).click();await p.locator('#results').waitFor();
+ assert.equal(await p.locator('.flight-card').count(),3);assert.equal(await p.locator('#flights .recommendation + .flight-grid').count(),1);assert.equal(await p.locator('#flight-filter-panel').count(),0);assert.equal(await p.locator('#flights .flight-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),3);assert.equal(await p.locator('.hotel-card').count(),8);assert.equal(await p.locator('.day-card').count(),7);assert.ok(await p.getByText('RULES-BASED RECOMMENDATION').count()===2);
+ await p.evaluate(()=>document.querySelector('#flights').scrollIntoView({behavior:'instant',block:'start'}));await p.waitForTimeout(200);await p.screenshot({path:'/tmp/trailquest-reference-flights.png'});
+ await p.evaluate(()=>document.querySelector('#hotels').scrollIntoView({behavior:'instant',block:'start'}));await p.waitForTimeout(200);await p.screenshot({path:'/tmp/trailquest-reference-hotels.png'});
+ await Promise.all([p.waitForResponse(r=>r.url().endsWith('/api/trips/customize')),p.getByRole('button',{name:'Select flight',exact:true}).first().click()]);await p.getByText('Itinerary and budget updated').waitFor();assert.equal(await p.locator('.day-card').count(),7);
+ await p.getByRole('button',{name:'View details'}).first().click();await p.getByRole('dialog').waitFor();await p.keyboard.press('Escape');
+ await Promise.all([p.waitForResponse(r=>r.url().endsWith('/api/trips/customize')),p.getByRole('button',{name:'Select stay',exact:true}).first().click()]);await p.getByText('Itinerary and budget updated').waitFor();
+ await p.evaluate(()=>document.querySelector('#itinerary').scrollIntoView({behavior:'instant',block:'start'}));await p.waitForTimeout(200);await p.screenshot({path:'/tmp/trailquest-reference-itinerary.png'});
+ await p.getByRole('button',{name:'Save trip',exact:true}).click();await p.locator('.saved-card').waitFor();await p.reload();await p.locator('.saved-card').waitFor();await p.getByRole('button',{name:'Open trip'}).click();assert.equal(await p.getByLabel('From (airport code)').inputValue(),'SFO');
+ await p.getByRole('checkbox',{name:'Include hotels'}).uncheck();await p.getByRole('button',{name:'Search trips & generate itinerary'}).click();await p.locator('#results').waitFor();assert.equal(await p.locator('.hotel-card').count(),0);assert.ok(await p.getByText('No hotel selected:',{exact:false}).isVisible());
+ const m=await browser.newPage({viewport:{width:390,height:844},isMobile:true});await m.goto(base);await m.getByRole('button',{name:'Try Chicago example'}).click();await m.getByRole('button',{name:'Search trips & generate itinerary'}).click();await m.locator('#results').waitFor();assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await m.evaluate(()=>document.querySelector('#results').scrollIntoView({behavior:'instant',block:'start'}));await m.screenshot({path:'/tmp/trailquest-reference-mobile.png'});assert.deepEqual(errors,[]);
+ console.log('PASS: reference flow, search, 3 flight/8 hotel cards, recommendation panels, itinerary, customization, modal, saved draft, no hotel mode, mobile.');
+}finally{await browser.close()}

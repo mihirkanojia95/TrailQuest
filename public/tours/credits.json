@@ -1,0 +1,74 @@
+[
+  {
+    "id": "man-sol",
+    "filename": "Solang Snow Green Serene.jpg",
+    "author": "Anshul24Sharma",
+    "url": "https://commons.wikimedia.org/wiki/File:Solang_Snow_Green_Serene.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/man-sol.jpg"
+  },
+  {
+    "id": "man-nature",
+    "filename": "Kullu Valley, Manali, Pine forest, India.jpg",
+    "author": "Vyacheslav Argenberg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kullu_Valley%2C_Manali%2C_Pine_forest%2C_India.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "asset": "/tours/man-nature.jpg"
+  },
+  {
+    "id": "man-temple",
+    "filename": "Hidimba Devi Temple Manali.jpg",
+    "author": "Thelazyworker",
+    "url": "https://commons.wikimedia.org/wiki/File:Hidimba_Devi_Temple_Manali.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/man-temple.jpg"
+  },
+  {
+    "id": "goa-font",
+    "filename": "Streets of Fontainhas, Panaji (02).jpg",
+    "author": "iMahesh",
+    "url": "https://commons.wikimedia.org/wiki/File:Streets_of_Fontainhas%2C_Panaji_%2802%29.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/goa-font.jpg"
+  },
+  {
+    "id": "goa-spice",
+    "filename": "Spice plantation, Goa.jpg",
+    "author": "Haydn Blackey",
+    "url": "https://commons.wikimedia.org/wiki/File:Spice_plantation%2C_Goa.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "asset": "/tours/goa-spice.jpg"
+  },
+  {
+    "id": "goa-beach",
+    "filename": "Calangute-beach.jpg",
+    "author": "Anoop M S",
+    "url": "https://commons.wikimedia.org/wiki/File:Calangute-beach.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/goa-beach.jpg"
+  },
+  {
+    "id": "jai-amber",
+    "filename": "Amber fort,jaipur, Rajasthan.jpg",
+    "author": "Aaliya Verma11102",
+    "url": "https://commons.wikimedia.org/wiki/File:Amber_fort%2Cjaipur%2C_Rajasthan.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/jai-amber.jpg"
+  },
+  {
+    "id": "jai-food",
+    "filename": "Rajasthani thali ,Jaipur Rajasthan india 2.jpg",
+    "author": "Swapnil.Karambelkar",
+    "url": "https://commons.wikimedia.org/wiki/File:Rajasthani_thali_%2CJaipur_Rajasthan_india_2.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/jai-food.jpg"
+  },
+  {
+    "id": "jai-hawa",
+    "filename": "Hawa Mahal front view, jaipur.jpg",
+    "author": "Shubh77901",
+    "url": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_front_view%2C_jaipur.jpg",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "asset": "/tours/jai-hawa.jpg"
+  }
+]

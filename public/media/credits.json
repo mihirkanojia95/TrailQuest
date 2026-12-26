@@ -1,0 +1,202 @@
+[
+  {
+    "id": "chi-river",
+    "asset": "/media/chi-river.webp",
+    "filename": "Chicago_Riverwalk_(51556708640).jpg",
+    "author": "ajay_suresh",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicago_Riverwalk_(51556708640).jpg",
+    "licenseName": "CC BY 2.0",
+    "license": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "id": "chi-loop",
+    "asset": "/media/chi-loop.webp",
+    "filename": "Chicago_Loop.png",
+    "author": "Euphoria42",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicago_Loop.png",
+    "licenseName": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "chi-museum",
+    "asset": "/media/chi-museum.webp",
+    "filename": "Museum_Campus_2022.jpg",
+    "author": "Sea Cow",
+    "url": "https://commons.wikimedia.org/wiki/File:Museum_Campus_2022.jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "chi-navy",
+    "asset": "/media/chi-navy.webp",
+    "filename": "Navy_Pier_1190x1585_(cropped).jpg",
+    "author": "Hbodine",
+    "url": "https://commons.wikimedia.org/wiki/File:Navy_Pier_1190x1585_(cropped).jpg",
+    "licenseName": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "chi-lake",
+    "asset": "/media/chi-lake.webp",
+    "filename": "Chicago_Lakefront_Trail_2023-09-09_(cropped).jpg",
+    "author": "TheWxResearcher",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicago_Lakefront_Trail_2023-09-09_(cropped).jpg",
+    "licenseName": "CC0",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "id": "hotel-room",
+    "asset": "/media/hotel-room.webp",
+    "filename": "Hotel_room.jpg",
+    "author": "dalecruse",
+    "licenseName": "CC BY 2.0",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Hotel_room.jpg"
+  },
+  {
+    "id": "hotel-suite",
+    "asset": "/media/hotel-suite.webp",
+    "filename": "Hotel-suite-bedroom.jpg",
+    "author": "Derek Jensen (Tysto)",
+    "licenseName": "Public domain",
+    "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Hotel-suite-bedroom.jpg"
+  },
+  {
+    "id": "hotel-lobby",
+    "asset": "/media/hotel-lobby.webp",
+    "filename": "Hotel_room_with_traditional_wooden_decor_and_city_view.jpg",
+    "author": "JesusisGreat7",
+    "licenseName": "CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Hotel_room_with_traditional_wooden_decor_and_city_view.jpg"
+  },
+  {
+    "id": "hotel-inn",
+    "asset": "/media/hotel-inn.webp",
+    "filename": "Bed_in_hotel_room.jpg",
+    "author": "Kurtkaiser",
+    "licenseName": "CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room.jpg"
+  },
+  {
+    "id": "chi-millennium",
+    "asset": "/media/chi-millennium.webp",
+    "filename": "ChicagoMillenniumPark.jpg",
+    "author": "(WT-en) Elgaard",
+    "licenseName": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:ChicagoMillenniumPark.jpg"
+  },
+  {
+    "id": "chi-pizza",
+    "asset": "/media/chi-pizza.webp",
+    "filename": "Deep_Dish_Pizza.jpg",
+    "author": "Victorgrigas",
+    "licenseName": "CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Deep_Dish_Pizza.jpg"
+  },
+  {
+    "id": "chi-hotdog",
+    "asset": "/media/chi-hotdog.webp",
+    "filename": "Chicago_hot_dog.jpg",
+    "author": "Superx308",
+    "licenseName": "CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicago_hot_dog.jpg"
+  },
+  {
+    "id": "chi-beef",
+    "asset": "/media/chi-beef.webp",
+    "filename": "ItalianBeef.jpg",
+    "author": "LHOON",
+    "licenseName": "CC BY-SA 3.0",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:ItalianBeef.jpg"
+  },
+  {
+    "id": "chi-art",
+    "asset": "/media/chi-art.webp",
+    "filename": "Chicago_-_Art_Institute_Lion_(1003066397).jpg",
+    "author": "David Paul Ohmer",
+    "licenseName": "CC BY 2.0",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicago_-_Art_Institute_Lion_%281003066397%29.jpg"
+  },
+  {
+    "id": "chi-mile",
+    "asset": "/media/chi-mile.webp",
+    "filename": "MgnificentMile_Chicago.jpg",
+    "author": "hibino",
+    "licenseName": "CC BY 2.0",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:MgnificentMile_Chicago.jpg"
+  },
+  {
+    "id": "chi-lincoln",
+    "asset": "/media/chi-lincoln.webp",
+    "filename": "Lincoln_Park,_Chicago.jpg",
+    "author": "RB Photo",
+    "licenseName": "CC BY 2.0",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Lincoln_Park%2C_Chicago.jpg"
+  },
+  {
+    "id": "chi-west",
+    "asset": "/media/chi-west.webp",
+    "filename": "West_Loop_Chicago.jpg",
+    "author": "Kidfly182",
+    "licenseName": "CC BY 4.0",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:West_Loop_Chicago.jpg"
+  },
+  {
+    "id": "chi-popcorn",
+    "asset": "/media/chi-popcorn.webp",
+    "filename": "Vegan_Caramel_Popcorn_(4753552907).jpg",
+    "author": "Vegan Feast Catering",
+    "licenseName": "CC BY 2.0",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Vegan_Caramel_Popcorn_%284753552907%29.jpg"
+  },
+  {
+    "id": "jai-albert",
+    "asset": "/media/jai-albert.webp",
+    "filename": "Albert_Hall_museum,_Jaipur,_Rajasthan.jpg",
+    "author": "Deepakfly",
+    "licenseName": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Albert_Hall_museum%2C_Jaipur%2C_Rajasthan.jpg"
+  },
+  {
+    "id": "man-mall",
+    "asset": "/media/man-mall.webp",
+    "filename": "Mall_Road,_Manali.jpg",
+    "author": "Ivishalbhutani",
+    "licenseName": "CC BY-SA 4.0",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Mall_Road%2C_Manali.jpg"
+  },
+  {
+    "id": "chi-breakfast",
+    "asset": "/media/chi-breakfast.webp",
+    "filename": "Coffee,_breakfast,_croissant.jpg",
+    "author": "Kurt Kaiser",
+    "url": "https://commons.wikimedia.org/wiki/File:Coffee,_breakfast,_croissant.jpg",
+    "licenseName": "CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "note": "Illustrative food photo, not a specific Chicago venue; resized/compressed."
+  },
+  {
+    "id": "chi-dinner",
+    "asset": "/media/chi-dinner.webp",
+    "filename": "Close-up_burger_and_fries.jpg",
+    "author": "slsmpl",
+    "url": "https://commons.wikimedia.org/wiki/File:Close-up_burger_and_fries.jpg",
+    "licenseName": "CC0",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "note": "Illustrative food photo, not a specific Chicago venue; resized/compressed."
+  }
+]
