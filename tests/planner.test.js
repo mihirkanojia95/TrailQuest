@@ -34,8 +34,27 @@ test('provider sends exactly 3 queries, single adult airfare, group hotel, no ke
 });
 test('Gemini structured output selects only known IDs, no duplicate or invented activities',async()=>{
  const selection={flightId:'f1',hotelId:'h2',days:Array.from({length:t.days},(_,i)=>i===1?['river']:[])};
- const mock={interactions:{create:async req=>{assert.equal(req.store,false);assert.ok(req.input.includes('2400'));return {output_text:JSON.stringify(selection)}}}};
- assert.deepEqual(await recommendAI(t,c,mock),selection);assert.throws(()=>safeAISelection({...selection,hotelId:'fake'},t,c));assert.throws(()=>safeAISelection({...selection,days:selection.days.map((d,i)=>i===1?['fake']:d)},t,c));
+ const key='private-test-key';
+ const mock=async(url,req)=>{
+   assert.ok(url.endsWith('/gemini-3.5-flash-lite:generateContent'));
+   assert.ok(!url.includes(key));
+   assert.equal(req.headers['x-goog-api-key'],key);
+   assert.equal(req.method,'POST');
+   assert.ok(req.signal instanceof AbortSignal);
+   const body=JSON.parse(req.body),schema=body.generationConfig.responseJsonSchema;
+   assert.equal(body.generationConfig.responseMimeType,'application/json');
+   assert.deepEqual(schema.properties.flightId.enum,c.flights.map(f=>f.id));
+   assert.deepEqual(schema.properties.hotelId.enum,c.hotels.map(h=>h.id));
+   assert.equal(schema.properties.days.minItems,t.days);
+   assert.equal(schema.properties.days.maxItems,t.days);
+   assert.ok(schema.properties.days.items.items.enum.includes('river'));
+   const input=JSON.parse(body.contents[0].parts[0].text);
+   assert.equal(input.budget,2400);assert.equal(input.dates.length,t.days);
+   const json=JSON.stringify(selection);
+   return {ok:true,json:async()=>({candidates:[{finishReason:'STOP',content:{parts:[{thought:true,text:'ignore thought'},{text:json.slice(0,20)},{text:json.slice(20)}]}}]})};
+ };
+ assert.deepEqual(await recommendAI(t,c,{key,fetcher:mock,model:'gemini-3.5-flash-lite'}),selection);
+ assert.throws(()=>safeAISelection({...selection,hotelId:'fake'},t,c));assert.throws(()=>safeAISelection({...selection,days:selection.days.map((d,i)=>i===1?['fake']:d)},t,c));
 });
 test('HTTP full workflow with owner-isolated search and drafts, unknown option rejected, AI mock selected',async()=>{
  const model=async(t,c)=>({...choose(t,c),days:Array.from({length:t.days},()=>[])});
@@ -46,4 +65,32 @@ test('HTTP full workflow with owner-isolated search and drafts, unknown option r
  assert.equal((await call('trips/customize','POST',{searchId:x.data.searchId,flightId:'forged',hotelId:'h3'},x.cookie)).status,400);
  const d=await call('drafts','POST',{trip:raw},x.cookie);assert.equal(d.status,200);assert.equal((await call('drafts','GET',null,x.cookie)).data.length,1);assert.equal((await call('drafts','GET')).data.length,0);assert.equal((await call('drafts/'+d.data.id,'DELETE',{},x.cookie)).status,200);
  }finally{await new Promise(r=>srv.close(r))}
+});
+
+test('Gemini adapter rejects malformed, truncated, repeated, and unknown recommendations',async()=>{
+ const selection={flightId:'f1',hotelId:'h2',days:Array.from({length:t.days},()=>[])};
+ const response=(value,finishReason='STOP')=>async()=>({ok:true,json:async()=>({candidates:[{finishReason,content:{parts:[{text:typeof value==='string'?value:JSON.stringify(value)}]}}]})});
+ const run=fetcher=>recommendAI(t,c,{key:'private-test-key',fetcher});
+ for(const bad of [
+   '{broken',
+   {...selection,flightId:'invented'},
+   {...selection,hotelId:'invented'},
+   {...selection,days:selection.days.slice(1)},
+   {...selection,days:selection.days.map((d,i)=>i<2?['river']:d)},
+   {...selection,days:selection.days.map((d,i)=>i===0?['invented']:d)},
+ ]) await assert.rejects(run(response(bad)),e=>e.status===422);
+ await assert.rejects(run(response(selection,'MAX_TOKENS')),e=>e.status===422);
+ await assert.rejects(run(async()=>({ok:false,status:429})),e=>e.status===429);
+ await assert.rejects(run(async()=>({ok:false,status:503})),e=>e.status===502);
+});
+
+test('Gemini schema requires an empty hotel ID when hotels are omitted',async()=>{
+ const noHotel=validate({...raw,includeHotel:false});
+ const catalog=sampleCatalog(noHotel);
+ const selection={flightId:catalog.flights[0].id,hotelId:'',days:Array.from({length:noHotel.days},()=>[])};
+ const mock=async(_url,req)=>{
+   assert.deepEqual(JSON.parse(req.body).generationConfig.responseJsonSchema.properties.hotelId.enum,['']);
+   return {ok:true,json:async()=>({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(selection)}]}}]})};
+ };
+ assert.deepEqual(await recommendAI(noHotel,catalog,{key:'private-test-key',fetcher:mock}),selection);
 });
